@@ -66,6 +66,20 @@ export const PROJECT_NOT_FOUND_SEO: SeoPageContent = {
 };
 
 export const PROJECTS_SEO: Record<string, SeoPageContent> = {
+  skinow: {
+    title: {
+      it: 'Skinow · Mappa interattiva dei comprensori sciistici · Davide Memoli',
+      en: 'Skinow · Interactive ski resort map · Davide Memoli',
+    },
+    description: {
+      it: 'Skinow: mappa interattiva di piste e impianti con Angular, MapLibre, Laravel e PostGIS. Embed iframe per i siti dei comprensori, online su skinow.dev-memoli.it.',
+      en: 'Skinow: interactive slope and lift map with Angular, MapLibre, Laravel and PostGIS. Iframe embed for resort websites, live at skinow.dev-memoli.it.',
+    },
+    keywords: {
+      it: 'Skinow, mappa piste sci, comprensori sciistici, MapLibre, Angular, Laravel, PostGIS, embed iframe, Davide Memoli',
+      en: 'Skinow, ski trail map, ski resorts, MapLibre, Angular, Laravel, PostGIS, iframe embed, Davide Memoli',
+    },
+  },
   'arcade-ui': {
     title: {
       it: 'Arcade UI · Kit UI arcade anni \'80 in CSS e JS · Davide Memoli',

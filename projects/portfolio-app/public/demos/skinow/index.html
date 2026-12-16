@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valle Alta — Comprensorio sciistico (demo Skinow)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0f2a3d;
+      --snow: #f5f8fa;
+      --ice: #cfe3ef;
+      --fir: #2f5d50;
+      --signal: #e4572e;
+      --muted: #5b7384;
+      --display: "Bricolage Grotesque", system-ui, sans-serif;
+      --body: "Figtree", system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--body);
+      color: var(--ink);
+      background: var(--snow);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--signal);
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      width: min(1160px, 100% - 2.5rem);
+      margin-inline: auto;
+    }
+
+    .demo-bar {
+      background: var(--ink);
+      color: var(--ice);
+      font-size: .85rem;
+      text-align: center;
+      padding: .45rem 1rem;
+    }
+
+    header.site {
+      background: #fff;
+      border-bottom: 1px solid var(--ice);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    header.site .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 64px;
+    }
+
+    .logo {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 1.35rem;
+      text-decoration: none;
+      letter-spacing: -.01em;
+    }
+
+    .logo span {
+      color: var(--signal);
+    }
+
+    nav ul {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav a {
+      text-decoration: none;
+      font-weight: 500;
+      font-size: .95rem;
+    }
+
+    nav a:hover {
+      color: var(--signal);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: .7rem 1.3rem;
+      border-radius: 6px;
+      background: var(--signal);
+      color: #fff;
+      font-weight: 600;
+      text-decoration: none;
+      border: 0;
+    }
+
+    .btn:hover {
+      background: #c9441e;
+    }
+
+    .btn--ghost {
+      background: transparent;
+      color: #fff;
+      border: 2px solid rgba(255, 255, 255, .7);
+    }
+
+    .btn--ghost:hover {
+      background: rgba(255, 255, 255, .12);
+    }
+
+    .hero {
+      position: relative;
+      color: #fff;
+      background: linear-gradient(180deg, #1d4a6b 0%, #0f2a3d 100%);
+      overflow: hidden;
+    }
+
+    .hero .wrap {
+      padding: 4.5rem 0 7rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: clamp(2.6rem, 7vw, 5rem);
+      line-height: 1;
+      letter-spacing: -.03em;
+      margin: 0 0 1rem;
+      max-width: 12ch;
+    }
+
+    .hero p {
+      max-width: 46ch;
+      font-size: 1.15rem;
+      color: var(--ice);
+      margin: 0 0 2rem;
+    }
+
+    .hero .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .8rem;
+    }
+
+    .ridge {
+      position: absolute;
+      inset: auto 0 -1px 0;
+      width: 100%;
+      height: clamp(70px, 14vw, 150px);
+    }
+
+    .status {
+      background: #fff;
+      border: 1px solid var(--ice);
+      border-radius: 10px;
+      margin-top: -3.2rem;
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      box-shadow: 0 8px 24px rgba(15, 42, 61, .08);
+    }
+
+    .status div {
+      padding: 1.1rem 1.3rem;
+      border-right: 1px solid var(--ice);
+    }
+
+    .status div:last-child {
+      border-right: 0;
+    }
+
+    .status dt {
+      font-size: .85rem;
+      color: var(--muted);
+    }
+
+    .status dd {
+      margin: .1rem 0 0;
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 1.3rem;
+    }
+
+    .open {
+      color: var(--fir);
+    }
+
+    section {
+      padding: 4.5rem 0 0;
+    }
+
+    h2 {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      letter-spacing: -.02em;
+      line-height: 1.1;
+      margin: 0 0 .6rem;
+    }
+
+    .lead {
+      color: var(--muted);
+      max-width: 58ch;
+      margin: 0 0 1.8rem;
+    }
+
+    .map-frame {
+      background: #fff;
+      border: 1px solid var(--ice);
+      border-radius: 12px;
+      padding: .6rem;
+      box-shadow: 0 12px 32px rgba(15, 42, 61, .1);
+    }
+
+    .map-frame iframe {
+      display: block;
+      width: 100%;
+      height: clamp(480px, 75vh, 760px);
+      border: 0;
+      border-radius: 8px;
+      background: var(--ice);
+    }
+
+    .cols {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+    }
+
+    .cols h3 {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 1.25rem;
+      margin: 0 0 .4rem;
+    }
+
+    .cols p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .cols>div {
+      border-top: 3px solid var(--fir);
+      padding-top: 1rem;
+    }
+
+    .passes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--ice);
+      border: 1px solid var(--ice);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .passes div {
+      background: #fff;
+      padding: 1.5rem;
+    }
+
+    .passes strong {
+      display: block;
+      font-family: var(--display);
+      font-size: 1.15rem;
+    }
+
+    .passes .price {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 2rem;
+      margin: .3rem 0;
+    }
+
+    .passes small {
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 5rem;
+      background: var(--ink);
+      color: var(--ice);
+      padding: 2.5rem 0;
+      font-size: .92rem;
+    }
+
+    footer .wrap {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    footer a {
+      color: #fff;
+    }
+
+    @media (max-width: 860px) {
+      nav {
+        display: none;
+      }
+
+      .status {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .status div:nth-child(2) {
+        border-right: 0;
+      }
+
+      .status div:nth-child(-n+2) {
+        border-bottom: 1px solid var(--ice);
+      }
+
+      .cols,
+      .passes {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="demo-bar">Pagina dimostrativa: simula il sito di un comprensorio sciistico con la mappa Skinow integrata.
+    Dati e testi sono di esempio.</div>
+
+  <header class="site">
+    <div class="wrap">
+      <a class="logo" href="#top">Valle <span>Alta</span></a>
+      <nav aria-label="Principale">
+        <ul>
+          <li><a href="#mappa">Mappa piste</a></li>
+          <li><a href="#impianti">Impianti</a></li>
+          <li><a href="#skipass">Skipass</a></li>
+          <li><a href="#contatti">Contatti</a></li>
+        </ul>
+      </nav>
+      <a class="btn" href="#skipass">Acquista skipass</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div class="wrap">
+        <h1>Una giornata sulla neve, dalla prima discesa all’ultima.</h1>
+        <p>Piste ampie, neve programmata e panorami aperti. Controlla la mappa interattiva prima di salire.</p>
+        <div class="actions">
+          <a class="btn" href="#mappa">Apri la mappa</a>
+          <a class="btn btn--ghost" href="#skipass">Prezzi skipass</a>
+        </div>
+      </div>
+      <svg class="ridge" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 150V95l120-45 140 40 170-70 160 60 150-50 190 55 140-45 170 60V150Z" fill="#f5f8fa" />
+      </svg>
+    </div>
+
+    <div class="wrap">
+      <dl class="status" aria-label="Condizioni di oggi (esempio)">
+        <div>
+          <dt>Impianti</dt>
+          <dd class="open">Aperti</dd>
+        </div>
+        <div>
+          <dt>Neve in quota</dt>
+          <dd>85 cm</dd>
+        </div>
+        <div>
+          <dt>Temperatura</dt>
+          <dd>−3 °C</dd>
+        </div>
+        <div>
+          <dt>Orario</dt>
+          <dd>8:30 – 16:30</dd>
+        </div>
+      </dl>
+    </div>
+
+    <section id="mappa">
+      <div class="wrap">
+        <h2>Mappa interattiva delle piste</h2>
+        <p class="lead">Piste, impianti e servizi in tempo reale. Zooma, tocca una pista per vederne i dettagli e
+          pianifica la giornata.</p>
+        <div class="map-frame">
+          <iframe src="https://skinow.dev-memoli.it/embed?token=ZKeJDZ-wKJ84ZJAGBrtushplMzgREiTd"
+            title="Mappa interattiva delle piste di Valle Alta - Skinow" loading="lazy" allow="geolocation; fullscreen"
+            referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section id="impianti">
+      <div class="wrap">
+        <h2>Prima di partire</h2>
+        <p class="lead">Tre cose da sapere per organizzare la giornata.</p>
+        <div class="cols">
+          <div>
+            <h3>Piste per ogni livello</h3>
+            <p>Percorsi facili per iniziare, rossi per chi ha già confidenza e tracciati più impegnativi in quota.</p>
+          </div>
+          <div>
+            <h3>Scuola di sci</h3>
+            <p>Lezioni individuali e di gruppo per adulti e bambini. Prenota in biglietteria o online.</p>
+          </div>
+          <div>
+            <h3>Noleggio e ristoro</h3>
+            <p>Attrezzatura a valle e rifugi lungo le piste per una pausa calda.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skipass">
+      <div class="wrap">
+        <h2>Skipass</h2>
+        <p class="lead">Prezzi di esempio, solo per la demo.</p>
+        <div class="passes">
+          <div><strong>Giornaliero</strong>
+            <div class="price">€ 35</div><small>Dalle 8:30 alle 16:30</small>
+          </div>
+          <div><strong>Mezza giornata</strong>
+            <div class="price">€ 28</div><small>Dalle 12:30</small>
+          </div>
+          <div><strong>Weekend</strong>
+            <div class="price">€ 62</div><small>Sabato e domenica</small>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contatti">
+    <div class="wrap">
+      <div>
+        <strong>Valle Alta</strong><br>
+        Via degli Impianti 1, 00000 Località<br>
+        info@example.com
+      </div>
+      <div>Mappa a cura di <a href="https://skinow.dev-memoli.it" rel="noopener">Skinow</a></div>
+    </div>
+  </footer>
+</body>
+
+</html>
