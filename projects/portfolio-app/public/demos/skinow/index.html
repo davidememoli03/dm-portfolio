@@ -56,8 +56,40 @@
       background: var(--ink);
       color: var(--ice);
       font-size: .85rem;
-      text-align: center;
-      padding: .45rem 1rem;
+      padding: .55rem 1rem;
+    }
+
+    .demo-bar .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .demo-bar p {
+      margin: 0;
+      flex: 1 1 16rem;
+      text-align: left;
+    }
+
+    .demo-bar a.portfolio-link {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      flex-shrink: 0;
+      padding: .4rem .9rem;
+      border-radius: 6px;
+      background: var(--signal);
+      color: #fff;
+      font-weight: 600;
+      font-size: .8rem;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .demo-bar a.portfolio-link:hover {
+      background: #c9441e;
     }
 
     header.site {
@@ -353,8 +385,13 @@
 </head>
 
 <body>
-  <div class="demo-bar">Pagina dimostrativa: simula il sito di un comprensorio sciistico con la mappa Skinow integrata.
-    Dati e testi sono di esempio.</div>
+  <div class="demo-bar">
+    <div class="wrap">
+      <p>Pagina dimostrativa: simula il sito di un comprensorio sciistico con la mappa Skinow integrata.
+        Dati e testi sono di esempio.</p>
+      <a class="portfolio-link" href="https://dev-memoli.it/projects/skinow">← Torna al portfolio</a>
+    </div>
+  </div>
 
   <header class="site">
     <div class="wrap">
@@ -466,7 +503,10 @@
         Via degli Impianti 1, 00000 Località<br>
         info@example.com
       </div>
-      <div>Mappa a cura di <a href="https://skinow.dev-memoli.it" rel="noopener">Skinow</a></div>
+      <div>
+        Mappa a cura di <a href="https://skinow.dev-memoli.it" rel="noopener">Skinow</a><br>
+        <a href="https://dev-memoli.it/projects/skinow" rel="noopener">Progetto sul portfolio</a>
+      </div>
     </div>
   </footer>
 </body>
