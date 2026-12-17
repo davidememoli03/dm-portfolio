@@ -30,6 +30,7 @@ export interface PortfolioProject {
   description: string;
   technologies: string[];
   url?: string;
+  liveUrl?: string;
   repoUrl?: string;
   npmUrl?: string;
   detail?: PortfolioProjectDetail;

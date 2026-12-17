@@ -31,6 +31,7 @@ function localizeProject(project, locale) {
     description: pickLocalized(project.description, locale),
     technologies: project.technologies,
     url: project.url,
+    liveUrl: project.liveUrl,
     repoUrl: project.repoUrl,
     npmUrl: project.npmUrl,
   };
